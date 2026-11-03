@@ -29,7 +29,7 @@ img {
 
 :root {
   --font-sans: var(--font-inter), Arial, sans-serif;
-  --background: 253 253 252;
+  --background: 255 255 255;
   --foreground: 99 99 94;
   --heading: 33 32 28;
   --muted: 112 112 106;
