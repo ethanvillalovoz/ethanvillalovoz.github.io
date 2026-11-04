@@ -2,7 +2,7 @@
 
 import { FiMapPin } from "react-icons/fi";
 import { FaFileLines, FaLinkedin } from "react-icons/fa6";
-import { SiGithub, SiGooglescholar, SiX, SiYoutube } from "react-icons/si";
+import { SiGithub, SiGooglescholar, SiX } from "react-icons/si";
 import OrganizationLink from "@/components/OrganizationLink";
 import PublicationResources from "@/components/PublicationResources";
 import PublicationAuthors from "@/components/PublicationAuthors";
@@ -48,7 +48,7 @@ const experiences: Experience[] = [
 		iconSrc: "/images/organizations/microsoft.ico",
 		role: "Software Engineer Intern",
 		date: "May 2026 – Jul 2026",
-		description: "Built an AI agent prototype to investigate financial close blockers across applications and evaluated its tool use, cost, and reliability.",
+		description: "Built and evaluated an AI agent prototype for investigating financial close blockers.",
 		technologies: ["csharp", "dotnet", "azure", "graphql", "python"],
 	},
 	// Temporarily hidden from Experience; uncomment this entry to restore it.
@@ -65,7 +65,7 @@ const experiences: Experience[] = [
 		iconSrc: "/images/organizations/cmu-ri.svg",
 		role: "Summer Scholar",
 		date: "Jun 2024 – Aug 2024",
-		description: "Implemented Bayesian reward learning to infer object placement preferences using corrections and clarification questions in simulation.",
+		description: "Implemented Bayesian reward learning to infer object placement preferences from corrections and clarification questions in simulation.",
 		technologies: ["python", "numpy", "matplotlib"],
 	},
 	{
@@ -74,7 +74,7 @@ const experiences: Experience[] = [
 		iconSrc: "/images/organizations/google.png",
 		role: "STEP Intern",
 		date: "May 2023 – Aug 2023",
-		description: "Built five C++/SQL jobs and HTML dashboards to automate collection and reporting of internal database queue statistics.",
+		description: "Automated internal database queue reporting with five C++/SQL jobs and HTML dashboards.",
 		technologies: ["cpp", "sql", "html"],
 	},
 	{
@@ -83,13 +83,12 @@ const experiences: Experience[] = [
 		iconSrc: "/images/organizations/oregon-state-crest.svg",
 		role: "NSF REU Fellow",
 		date: "Jun 2022 – Aug 2022",
-		description: "Built Python tools and a Tkinter interface to compute robot formation coordinates from user inputs for human–robot interaction studies.",
+		description: "Built Python tools and a Tkinter interface for configuring robot formations in human–robot interaction studies.",
 		technologies: ["python", "tkinter"],
 	},
 ];
 
 const profileLinks = [
-	{ label: "Resume", icon: FaFileLines, href: "/data/EthanVillalovoz-Resume.pdf" },
 	{ label: "CV", icon: FaFileLines, href: "/data/EthanVillalovoz-CV.pdf" },
 	{ label: "GitHub", icon: SiGithub, href: "https://github.com/ethanvillalovoz" },
 	{
@@ -103,7 +102,6 @@ const profileLinks = [
 		href: "https://www.linkedin.com/in/ethanvillalovoz/",
 	},
 	{ label: "X", icon: SiX, href: "https://x.com/ethanvillalovoz" },
-	{ label: "YouTube", icon: SiYoutube, href: "https://www.youtube.com/@ethanvillalovoz" },
 ];
 
 
@@ -244,7 +242,11 @@ export default function HomePageClient() {
 
 						<p className="portfolio-p portfolio-contact-copy">
 							You can reach me at{" "}
-							<CopyEmail />
+							<CopyEmail punctuation={false} />
+							<span className="portfolio-contact-resume">
+								<span aria-hidden="true">·</span>{" "}
+								<ProfileLink label="Resume" icon={FaFileLines} href="/data/EthanVillalovoz-Resume.pdf" />
+							</span>
 						</p>
 					</div>
 				</header>

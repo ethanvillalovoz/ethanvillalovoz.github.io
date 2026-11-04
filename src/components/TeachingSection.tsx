@@ -18,6 +18,7 @@ const institutionLinks: Record<string, { href: string; iconSrc: string }> = {
 const teachingGroups = Array.from(new Set(teachingExperiences.map((entry) => entry.institution))).map((institution) => ({
 	institution,
 	experiences: teachingExperiences.filter((entry) => entry.institution === institution),
+	groupRole: institution === "Washington State University",
 }));
 
 export default function TeachingSection() {
@@ -27,13 +28,22 @@ export default function TeachingSection() {
 				Teaching
 			</h2>
 			<div className="teaching-groups">
-				{teachingGroups.map(({ institution, experiences }) => (
+				{teachingGroups.map(({ institution, experiences, groupRole }) => (
 					<section className="teaching-institution" key={institution} aria-label={institution}>
 						<h3 className="teaching-institution-name">
 							<OrganizationLink {...institutionLinks[institution]}>{institution}</OrganizationLink>
 						</h3>
-						<ol className="teaching-list">
+						{groupRole && <h4 className="teaching-role teaching-shared-role">{experiences[0].role}</h4>}
+						<ol className={`teaching-list${groupRole ? " teaching-grouped-courses" : ""}`}>
 							{experiences.map((experience) => {
+								if (groupRole) {
+									return (
+										<li key={`${experience.course}-${experience.term}`} className="teaching-row teaching-course-row">
+											<p className="teaching-course">{experience.course.endsWith("Development in C") ? <>{experience.course.slice(0, -"Development in C".length)}<span className="teaching-course-keep-together">Development in C</span></> : experience.course}</p>
+											<p className="teaching-term">{experience.term}</p>
+										</li>
+									);
+								}
 								const title = experience.tutorial?.title ?? "";
 								const lastSpace = title.lastIndexOf(" ");
 								return (

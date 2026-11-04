@@ -74,8 +74,8 @@ export default function ThemeToggle() {
 
 	return (
 		<>
-		<meta name="theme-color" media="(prefers-color-scheme: light)" content={mounted && isNight ? "#171717" : "#fdfdfc"} />
-		<meta name="theme-color" media="(prefers-color-scheme: dark)" content={mounted && !isNight ? "#fdfdfc" : "#171717"} />
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content={mounted && isNight ? "#171717" : "#ffffff"} />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content={mounted && !isNight ? "#ffffff" : "#171717"} />
 		<Hint label={accessibleLabel}>
 		<button
 			ref={button}
