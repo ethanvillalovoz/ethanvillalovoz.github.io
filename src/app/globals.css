@@ -372,6 +372,7 @@ button {
   align-items: center;
   box-sizing: border-box;
   height: 23px;
+  padding-bottom: 3px;
 }
 
 .portfolio-experience-stints {
