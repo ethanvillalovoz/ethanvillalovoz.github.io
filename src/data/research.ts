@@ -66,7 +66,6 @@ export const researchPublications: ResearchPublication[] = [
 		imageAlt: "BODE-GEN Bayesian prompt optimization method diagram",
 		resources: [
 			{ label: "Paper", href: "https://arxiv.org/pdf/2512.15076" },
-			{ label: "arXiv", href: "https://arxiv.org/abs/2512.15076" },
 		],
 	},
 	{

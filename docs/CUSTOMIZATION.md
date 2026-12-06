@@ -48,7 +48,7 @@ For publications, preserve:
 - Plain-language summary
 - Descriptive figure alt text
 
-Publication data keys use `Website`, `Paper`, `arXiv`, `Code`, and `Video`, displayed in that order. The `Paper` key is shown to visitors as `PDF` with matching icons by `PublicationResources.tsx`. GitHub code and YouTube video URLs use their platform logos; other hosts use generic code/video icons. Additional labels (for example, `Dataset` or `Slides`) remain supported with a generic link icon. Add only resources that exist; no placeholders are shown.
+Use `Paper`, `Website`, `Code`, and `Video`, displayed in that order by `PublicationResources.tsx`. `Paper` is the single manuscript link and may open a PDF or an arXiv record; do not add separate `PDF` and `arXiv` links by default. `Website` means the dedicated project site. GitHub code and YouTube video URLs use their platform logos; other hosts use generic code/video icons. Additional labels (for example, `Dataset` or `Slides`) remain supported with a generic link icon. Add only resources that exist; no placeholders are shown.
 
 Do not imply first authorship, lead authorship, acceptance, or awards unless the source record supports the claim.
 

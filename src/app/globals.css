@@ -357,7 +357,7 @@ button {
   white-space: nowrap;
 }
 
-.portfolio-link.portfolio-technology-link {
+.portfolio-technology-label {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -366,8 +366,8 @@ button {
   font-weight: 400;
 }
 
-/* Equal label boxes keep technology link underlines level. */
-.portfolio-technology-link .portfolio-link-text {
+/* Preserve the technology labels' existing alignment and spacing. */
+.portfolio-technology-label .portfolio-technology-text {
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
@@ -996,7 +996,7 @@ html[data-theme-reveal="true"]::view-transition-new(root) {
   font-weight: 400;
 }
 
-.portfolio-venue-link {
+.portfolio-venue-label {
   display: inline-block;
   color: inherit;
   font-weight: inherit;

@@ -86,7 +86,7 @@ No reference code, font files, or media were copied from Emil's site. Existing r
 ## Content and identity
 
 - Preserve technical claims, titles, author order, venues, dates, and contribution language. Do not invent results or unofficial project pages for coauthored work.
-- Show available resources in Website, PDF, arXiv, Code, Video order. The internal Paper resource key displays as PDF; arXiv means the abstract.
+- Show available resources in Paper, Website, Code, Video order. Use one Paper link to the manuscript (PDF or arXiv record), and Website for a dedicated project site. Omit unavailable resources.
 - Preserve the approved silver orb favicon and matching static sharing assets. Theme changes do not alter them. The orb is not displayed as an interactive footer element.
 - System color preference remains the default; a manual theme choice is remembered with the existing system-following behavior.
 

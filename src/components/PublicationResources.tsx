@@ -5,7 +5,7 @@ import type { ResearchResource } from "@/data/research";
 import { site } from "@/data/site";
 
 
-const resourceOrder = ["Website", "Paper", "arXiv", "Code", "Video"];
+const resourceOrder = ["Paper", "Website", "Code", "Video"];
 
 function resourceAppearance(resource: ResearchResource) {
 	const hostname = new URL(resource.href, site.url).hostname.replace(/^www\./, "");
@@ -33,9 +33,9 @@ export default function PublicationResources({ resources, label, shortTitle }: {
 				return (
 					<span className="portfolio-resource-item" key={`${resource.label}-${resource.href}`}>
 						{index > 0 && <span className="portfolio-resource-separator" aria-hidden="true">·</span>}
-					<a href={resource.href} target="_blank" rel="noopener noreferrer" className="portfolio-link" aria-label={resource.label === "Paper" ? `PDF: ${shortTitle}` : undefined}>
+					<a href={resource.href} target="_blank" rel="noopener noreferrer" className="portfolio-link" aria-label={resource.label === "Paper" ? `Paper: ${shortTitle}` : undefined}>
 						{Icon && <Icon className="portfolio-resource-mark" data-brand={brand} aria-hidden="true" />}
-						<AnimatedLabel arrow={false}>{resource.label === "Paper" ? "PDF" : resource.label}</AnimatedLabel>
+						<AnimatedLabel arrow={false}>{resource.label}</AnimatedLabel>
 					</a>
 					</span>
 				);

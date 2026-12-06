@@ -16,17 +16,17 @@ import ResearchMedia from "@/components/research/ResearchMedia";
 import { researchPublications, type ResearchPublication } from "@/data/research";
 
 const technologies = {
-	csharp: { label: "C#", href: "https://learn.microsoft.com/en-us/dotnet/csharp/" },
-	dotnet: { label: ".NET", href: "https://dotnet.microsoft.com/" },
-	azure: { label: "Azure", href: "https://azure.microsoft.com/" },
-	graphql: { label: "GraphQL", href: "https://graphql.org/" },
-	python: { label: "Python", href: "https://www.python.org/" },
-	numpy: { label: "NumPy", href: "https://numpy.org/" },
-	matplotlib: { label: "Matplotlib", href: "https://matplotlib.org/" },
-	cpp: { label: "C++", href: "https://isocpp.org/" },
-	sql: { label: "SQL", href: "https://www.iso.org/standard/76584.html" },
-	html: { label: "HTML", href: "https://html.spec.whatwg.org/" },
-	tkinter: { label: "Tkinter", href: "https://docs.python.org/3/library/tkinter.html" },
+	csharp: { label: "C#" },
+	dotnet: { label: ".NET" },
+	azure: { label: "Azure" },
+	graphql: { label: "GraphQL" },
+	python: { label: "Python" },
+	numpy: { label: "NumPy" },
+	matplotlib: { label: "Matplotlib" },
+	cpp: { label: "C++" },
+	sql: { label: "SQL" },
+	html: { label: "HTML" },
+	tkinter: { label: "Tkinter" },
 };
 
 type Technology = keyof typeof technologies;
@@ -147,12 +147,12 @@ function ExperienceRow({
 				<div className="portfolio-experience-technologies">
 					<ul aria-label={`${title} technologies`}>
 						{technologyKeys.map((key) => {
-							const { label, href } = technologies[key];
+							const { label } = technologies[key];
 							return (
 								<li key={key}>
-									<a href={href} target="_blank" rel="noopener noreferrer" className="portfolio-link portfolio-technology-link" aria-label={label}>
-										<span className="portfolio-link-text">{label}</span>
-									</a>
+									<span className="portfolio-technology-label">
+										<span className="portfolio-technology-text">{label}</span>
+									</span>
 								</li>
 							);
 						})}
@@ -182,14 +182,7 @@ function PublicationRow({
 					className="portfolio-work-authors"
 				/>
 				<p className="portfolio-work-venue">
-					<a
-						href={publication.venue === "IROS" ? `https://${publication.date}.ieee-iros.org/` : "https://arxiv.org/"}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="portfolio-link portfolio-venue-link"
-					>
-					<span className="portfolio-link-text">{publication.venue} {publication.date}</span>
-					</a>
+					<span className="portfolio-venue-label">{publication.venue} {publication.date}</span>
 				</p>
 				<PublicationResources resources={publication.resources} label={`${publication.shortTitle} resources`} shortTitle={publication.shortTitle} />
 				<p className="portfolio-work-description">{publication.description}</p>
