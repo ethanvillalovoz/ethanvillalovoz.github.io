@@ -2,7 +2,7 @@
 
 ## Current baseline
 
-Use [docs/DESIGN.md](docs/DESIGN.md) as the current design contract. The site is a single reading column with Inter, neutral themes, compact publication rows, and a tutorial preview. Historical preview notes are not acceptance criteria.
+Use [docs/DESIGN.md](DESIGN.md) as the current design contract. The site is a single reading column with Inter, neutral themes, compact publication rows, and a tutorial preview. Historical preview notes are not acceptance criteria.
 
 ## Latest visual audit — October 21, 2026
 

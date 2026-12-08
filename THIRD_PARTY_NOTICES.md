@@ -43,7 +43,7 @@ repository's separate MIT code license. The homepage displays the original figur
 
 ## Tutorial preview
 
-`public/images/teaching/gaussian-quadratic-form.jpg` is Ethan’s existing YouTube thumbnail for [Gaussian quadratic form walkthrough](https://www.youtube.com/watch?v=BGdA0SxCdqI). It is displayed in a 16:9 slot and links to the video. See [the retained-preview record](docs/THREE-REFERENCE-PREVIEW.md) for source and dimensions. It is personal media, not an MIT-licensed template asset.
+`public/images/teaching/gaussian-quadratic-form.jpg` is Ethan’s existing YouTube thumbnail for [Gaussian quadratic form walkthrough](https://www.youtube.com/watch?v=BGdA0SxCdqI). It is displayed in a 16:9 slot and links to the video. See [the retained-preview record](docs/archive/THREE-REFERENCE-PREVIEW.md) for source and dimensions. It is personal media, not an MIT-licensed template asset.
 
 ## Decorative identity artwork
 
