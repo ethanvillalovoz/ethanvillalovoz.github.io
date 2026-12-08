@@ -46,4 +46,4 @@ Vercel serves the Next.js application. The checked-in CI workflow validates it; 
 
 `npm run check` runs repository validation, ESLint, route-type generation, TypeScript, the production build, and sitemap generation. The validator checks required assets, retired paths, stale template markers, and sitemap membership. It is not a visual or end-to-end browser test.
 
-Use [Design QA](../design-qa.md) for the browser checks that complement CI.
+Use [Design QA](QA.md) for the browser checks that complement CI.
