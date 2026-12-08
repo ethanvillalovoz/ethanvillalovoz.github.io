@@ -2,28 +2,33 @@
 
 Describe what changed and why.
 
-## Affected Surfaces
+## Scope
 
-- Homepage sections or redirects:
-- Content or metadata:
-- Dependencies or tooling:
+- [ ] Repository only, such as documentation or GitHub tooling
+- [ ] Application changes, including application dependencies
 
 ## Verification
+
+### Repository-only changes
+
+- [ ] `npm run validate`
+- [ ] `git diff --check`
+- [ ] Check relative Markdown links and heading anchors when documentation changes
+
+### Application changes
 
 - [ ] `npm ci`
 - [ ] `npm run check`
 - [ ] `npm audit`
-- [ ] Desktop browser check, when visible behavior changed
-- [ ] Mobile browser check, when visible behavior changed
-- [ ] Keyboard and theme check, when interaction changed
 
-## Screenshots
+### Visible changes
 
-Include before/after screenshots for visible changes.
+- [ ] Follow the desktop, mobile, theme, and interaction checks in `CONTRIBUTING.md`
+- [ ] Include before and after screenshots
 
-## Content Integrity
+## Content integrity
 
-- [ ] Publication authorship, venue, dates, and links remain accurate
-- [ ] New images and third-party material are attributed
+- [ ] Publication author order, venues, dates, and links remain accurate
+- [ ] Verify rights to use new images and third-party material, and credit their sources
 - [ ] No placeholder Writing route or entry was added
 - [ ] The locked homepage was unchanged unless this pull request explicitly targets it
