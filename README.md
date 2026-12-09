@@ -36,6 +36,7 @@ Follow the [contribution guide](CONTRIBUTING.md) for documentation and applicati
 | [src/data/site.ts](src/data/site.ts) | Canonical identity and sharing metadata constants |
 | [src/app/](src/app/) | Homepage entry, metadata, theme setup, and shared styles |
 | [public/images/](public/images/) and [public/data/](public/data/) | Site images, CV, résumé, and papers |
+| [public/llms.txt](public/llms.txt) | Plain-text portfolio overview and links, served at `/llms.txt` |
 | [next.config.ts](next.config.ts) and [next-sitemap.config.js](next-sitemap.config.js) | Legacy redirects and sitemap generation |
 
 ## Deployment

@@ -1,0 +1,24 @@
+# Ethan Villalovoz
+
+> Ethan Villalovoz is an M.S. student in computer science at Georgia Tech, specializing in Computational Perception & Robotics. He is interested in how robots understand people and the physical world.
+
+Ethan's portfolio covers software engineering, machine learning, and robotics. He can be reached at ethan.villalovoz@gmail.com.
+
+## Portfolio
+
+- [Homepage](https://ethanvillalovoz.com/)
+- [Experience](https://ethanvillalovoz.com/#experience)
+- [Publications](https://ethanvillalovoz.com/#publications)
+- [Teaching](https://ethanvillalovoz.com/#teaching)
+
+## Documents
+
+- [CV (PDF)](https://ethanvillalovoz.com/data/EthanVillalovoz-CV.pdf)
+- [Resume (PDF)](https://ethanvillalovoz.com/data/EthanVillalovoz-Resume.pdf)
+
+## Public profiles
+
+- [GitHub](https://github.com/ethanvillalovoz)
+- [Google Scholar](https://scholar.google.com/citations?user=CavKFp4AAAAJ&hl=en)
+- [LinkedIn](https://www.linkedin.com/in/ethanvillalovoz/)
+- [X](https://x.com/ethanvillalovoz)
