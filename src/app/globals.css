@@ -448,6 +448,13 @@ button {
   padding: 0 0 0 20px;
 }
 
+/* Recalculate date widths when WebKit switches from stacked to side-by-side rows after a font swap. */
+.portfolio-row-date,
+.teaching-course-row .teaching-term {
+  display: flex;
+  justify-self: end;
+}
+
 .portfolio-row-date {
   color: rgb(var(--muted));
   font-family: var(--font-sans);
@@ -459,8 +466,6 @@ button {
   padding: 0;
   grid-column: 2;
   grid-row: 1;
-  /* Let WebKit resize the date when Inter replaces the fallback font. */
-  justify-self: end;
   text-align: right;
 }
 
@@ -1233,13 +1238,12 @@ html[data-theme-reveal="true"]::view-transition-new(root) {
 .teaching-grouped-courses { margin-top: 12px; }
 .teaching-course-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 16px; }
 .teaching-course-row .teaching-course { margin: 0; }
-/* Let WebKit resize the semester when Inter replaces the fallback font. */
-.teaching-course-row .teaching-term { justify-self: end; }
 @media (max-width: 691px) {
   .teaching-course-row { grid-template-columns: minmax(0, 1fr); }
   .teaching-course-row .teaching-term { justify-self: stretch; }
 }
 
 .teaching-course-keep-together {
+  display: inline-block;
   white-space: nowrap;
 }
