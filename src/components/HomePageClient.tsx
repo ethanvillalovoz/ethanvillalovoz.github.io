@@ -1,6 +1,6 @@
 "use client";
 
-import type { MouseEvent, ReactNode } from "react";
+import { Fragment, type MouseEvent, type ReactNode } from "react";
 import { FiMapPin } from "react-icons/fi";
 import { FaLinkedin } from "react-icons/fa6";
 import { SiGithub, SiGooglescholar, SiX } from "react-icons/si";
@@ -61,13 +61,14 @@ function followPaperReference(event: MouseEvent<HTMLAnchorElement>) {
 	paper.scrollIntoView({ behavior: instant ? "instant" : "smooth" });
 	if (instant) return;
 
-	// Briefly borrow the title's hover underline once the scroll settles.
+	// Briefly underline the title once the scroll settles.
 	const highlight = () => {
 		if (document.activeElement !== paper) return;
 		title.dataset.arrival = "true";
 		window.setTimeout(() => delete title.dataset.arrival, 750);
 	};
-	if ("onscrollend" in document) {
+	// At the bottom of a tall viewport the paper may already be in place.
+	if ("onscrollend" in document && Math.ceil(scrollY + innerHeight) < document.documentElement.scrollHeight) {
 		document.addEventListener("scrollend", highlight, { once: true, signal: AbortSignal.timeout(1500) });
 	} else {
 		highlight();
@@ -215,6 +216,11 @@ function PublicationRow({
 		? publication.title
 			.replace("Prompt Optimization", "Prompt\u00a0Optimization")
 			.replace("Language Models", "Language\u00a0Models")
+			// Allow a break after a nonbreaking space only at very large text sizes.
+			.split("\u00a0")
+			.map((part, i, parts) => i === parts.length - 1 ? part : (
+				<Fragment key={part}>{part + "\u00a0"}<wbr /></Fragment>
+			))
 		: publication.title;
 
 	const id = publication.shortTitle === "Social Triangles" ? irosId : undefined;
@@ -251,7 +257,7 @@ export default function HomePageClient() {
 					<div className="portfolio-identity">
 						<div className="portfolio-identity-copy">
 							<h1 className="portfolio-h1"><span id="intro-heading" className="portfolio-top-target" tabIndex={-1}>Ethan Villalovoz</span></h1>
-							<p className="portfolio-focus">Software engineering&nbsp;· Machine&nbsp;learning&nbsp;· Robotics</p>
+							<p className="portfolio-focus">Software engineering&nbsp;· <span className="portfolio-phrase">Machine learning&nbsp;·</span> Robotics</p>
 							<p className="portfolio-location">
 								<FiMapPin aria-hidden="true" />
 								<span>Sacramento, California</span>
@@ -337,6 +343,7 @@ export default function HomePageClient() {
 					<CopyEmail punctuation={false} />
 					<a href="#top" className="portfolio-link" onClick={(event) => {
 						event.preventDefault();
+						if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 						const heading = document.getElementById("intro-heading");
 						if (heading) {
 							// Keyboard and assistive activation have no pointer click count.

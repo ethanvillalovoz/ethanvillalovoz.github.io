@@ -1,6 +1,6 @@
 "use client";
 
-import { cloneElement, useEffect, useId, useRef, useState, type ReactElement } from "react";
+import { cloneElement, useCallback, useEffect, useId, useRef, useState, type ReactElement } from "react";
 
 let warmUntil = 0;
 
@@ -14,13 +14,27 @@ export default function Hint({ label, children, disabled = false }: {
   const [open, setOpen] = useState(false);
   const [instant, setInstant] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const clear = () => { if (timer.current) clearTimeout(timer.current); };
-  const close = () => {
+  const clear = useCallback(() => {
+    if (timer.current !== null) clearTimeout(timer.current);
+    timer.current = null;
+  }, []);
+  const close = useCallback(() => {
     clear();
     if (open) warmUntil = Date.now() + 800;
     setOpen(false);
-  };
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  }, [clear, open]);
+  useEffect(() => clear, [clear]);
+  useEffect(() => {
+    if (disabled) return;
+    // Escape also cancels a pending hover, even if focus is elsewhere.
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || (!open && timer.current === null)) return;
+      setInstant(true);
+      close();
+    };
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, [close, disabled, open]);
   return (
     <span className="portfolio-hint-anchor"
       onPointerEnter={(event) => {
@@ -33,8 +47,9 @@ export default function Hint({ label, children, disabled = false }: {
       }}
       onPointerLeave={() => {
         clear();
+        if (!open) return;
         // Warm the next hint before this one's hover bridge finishes closing.
-        if (open) warmUntil = Date.now() + 800;
+        warmUntil = Date.now() + 800;
         timer.current = setTimeout(close, 140);
       }}
       onFocusCapture={(event) => {
@@ -44,7 +59,6 @@ export default function Hint({ label, children, disabled = false }: {
       }}
       onBlurCapture={close}
       onClickCapture={close}
-      onKeyDown={(event) => { if (event.key === "Escape") { setInstant(true); close(); } }}
     >
       {cloneElement(children, { "aria-describedby": !disabled && open ? id : undefined })}
       <span id={id} role="tooltip" className="portfolio-hint" data-open={open && !disabled} data-instant={instant} aria-hidden={!open || disabled}>{label}</span>

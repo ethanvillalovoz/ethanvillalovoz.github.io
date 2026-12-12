@@ -25,7 +25,7 @@ Ren and Kaifeng Zhang: a 180px static figure on the left and the existing title,
 authors, venue, summary, and resource links grouped on the right. Below 692px,
 figures stack above the text to retain reading space. The 644px reading column,
 Inter typography, colors, media styling, and link interactions stay unchanged.
-The visible Paper label is PDF; data keys and destinations are unchanged.
+The October preview used "PDF" for the manuscript link. The current label is "Paper".
 Email retains its copy behavior and now shows a small copy icon beside the address.
 All other design decisions below remain the baseline. Ethan approved final
 verification and publication of these refinements.
@@ -57,7 +57,7 @@ The current upstream [Emil design-engineering skill](https://github.com/emilkowa
 | Homepage header begins around 117px; body is 16px with 26.4px leading | 112px desktop top padding, 16px/1.65 body text | Retain Ethan's portrait, location, and profile links |
 | Section titles use restrained 16px medium text and generous section spacing | 16px section headings, 112px desktop section gaps | 64px gaps on phones; 20px name preserves personal identity |
 | Essays use uncropped research figures; Juntao and Kaifeng group publication metadata beside thumbnails | 180px figures beside metadata on desktop, stacked above text below 692px | Static images; titles and resources retain their individual links |
-| Near-white surface, dark headings, softer body text | Warm near-white, neutral text hierarchy, self-hosted Inter | Inter is an open-source alternative, not Emil's proprietary font |
+| Near-white surface, dark headings, softer body text | White background, neutral text hierarchy, self-hosted Inter | Use the same font family throughout the site |
 | Skill emphasizes feedback, interruption, frequency, and accessibility | Retain fast underlines, subtle press feedback, stable copy confirmation, and a theme reveal originating at the theme button | No extra controls or required reading steps |
 
 No reference code, font files, or media were copied from Emil's site. Existing research imagery retains its original attribution.
@@ -65,23 +65,27 @@ No reference code, font files, or media were copied from Emil's site. Existing r
 ## Typography and spacing
 
 - Inter is served locally by Next's font loader, with adjusted fallback metrics and `display: swap`.
-- Name: 20px/28px, medium. Section headings: 16px/24px, weight 550. Publication titles: 17px/26px; the linked text renders at weight 500. Body and summaries: 16px/26.4px. Metadata: 14px; technology and tutorial links: 13px.
+- Use 20px/28px at weight 500 for the name and 16px/24px at weight 550 for section headings. Linked publication titles use 17px/26px at weight 500.
+- The introduction uses 16px/26.4px. Experience and publication summaries use 14px/21px. Metadata uses 14px. Technology labels and the tutorial link use 13px.
 - Portrait: 72px desktop, 64px mobile, 8px radius. Publication media: 180px desktop, full column below 692px, 16:10 reserved aspect ratio, contain fit, 10px radius and faint edge.
-- Publication entries use 80px separation on desktop and 64px on mobile. Experience and teaching groups use 28px separation. Dates use tabular numerals.
+- Leave 64px between publications at every width and 16px between each Paper row and its summary. Experience and teaching groups use 28px separation. Dates use tabular numerals.
 - Experience descriptions sit 6px below the role/date block; technology lists sit 6px below descriptions with 10px horizontal gaps and no comma separators.
-- Paragraphs have 16px separation. Contact has 24px top space. Profile links span the full column beneath the identity row.
+- Leave 16px between the introduction and the contact line. Profile links span the full column beneath the identity row. CV and Resume use distinct 15px icons with 5px before the label. The tutorial icon has 10px before the title.
+- Stack the footer below 31.5rem (504px at the default font size) so Back to top stays with the other footer items.
 - Retain the existing spacing accepted on October 21: profile links to intro are 56px desktop / 48px mobile; hero to Experience is 80px / 56px; gaps between main sections are 112px / 64px. These are separate layout rules, not a requirement that every gap be equal.
-- Light background: #FDFDFC. Main text: #63635E. Heading: #21201C. Muted text: #70706A. Dark colors use the established neutral charcoal palette.
+- Use the same palette on the homepage and 404 page. In light mode the background, body text, headings and muted text use `#FFFFFF`, `#63635E`, `#21201C` and `#70706A`. In dark mode they use `#171717`, `#D4D4D4`, `#F5F5F5` and `#A3A3A3`, respectively.
 
 ## Interaction contract
 
-- Publication images remain noninteractive. Authors, titles, venues, and resource links keep their existing destinations.
+- Publication images remain noninteractive. Keep links on authors, titles and resources. Venues and technology names are plain text.
 - Underlines belong to links. Ethan's author credit retains its persistent underline.
 - Fine-pointer hover draws an underline in 160ms and releases in 100ms. Focus feedback is immediate and includes a visible outline. Wrapped links keep the underline with each text line.
-- Standalone profile and resource links have 32px fine-pointer targets and 44px coarse-pointer targets. The theme control is always 44px. Email remains a one-click copy with stable success/failure feedback and a timer that resets on repeated copies.
-- Pointer theme changes use a 340ms circular reveal originating at the theme button. Rapid changes are interruptible. Keyboard activation, reduced motion, and unsupported browsers switch immediately.
+- Profile links, Resume and Paper have a minimum height of 32px for fine pointers and 44px for coarse pointers. When email and Resume stack, keep the two touch targets separate. The theme control measures 44px square.
+- CV, Resume, Paper and the tutorial scale to 97% on press over 140ms. Skip the scale for keyboard input and reduced motion. Escape dismisses an open hint even when focus is elsewhere.
+- Copying the email keeps the address visible and replaces the copy icon with a checkmark. Repeated copies reset the feedback timer.
+- Pointer theme changes use a 250ms circular reveal starting at the theme button. Rapid changes are interruptible. Keyboard activation, reduced motion, and unsupported browsers switch immediately.
 - Content and publication figures render without an entrance animation. Reduced motion removes nonessential movement. No delayed section reveals or animated static images.
-- Back to top restores focus to the page start. Keyboard and reduced-motion scrolling are immediate.
+- Back to top restores focus to the page start and clears the section fragment while preserving query parameters. Keyboard and reduced-motion scrolling are immediate.
 
 ## Content and identity
 

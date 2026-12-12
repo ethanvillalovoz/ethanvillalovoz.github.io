@@ -1,0 +1,8 @@
+.paper-icon-fold { transform-origin: 11.5px 7px; }
+@keyframes paper-corner-lift {
+  45% { transform: translateY(-.6px) rotate(-18deg); }
+  100% { transform: none; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portfolio-link:hover:not(:focus-visible) .paper-icon-fold { animation: paper-corner-lift 280ms var(--ease-out); }
+}

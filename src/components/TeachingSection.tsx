@@ -3,6 +3,19 @@ import TextLink from "@/components/TextLink";
 import OrganizationLink from "@/components/OrganizationLink";
 import { SiYoutube } from "react-icons/si";
 import Image from "next/image";
+import { useState } from "react";
+
+function TutorialPoster() {
+	const [failed, setFailed] = useState(false);
+	return (
+		<span className="teaching-tutorial-poster" aria-hidden="true">
+			{failed ? <SiYoutube /> : (
+				<Image src="/images/teaching/gaussian-quadratic-form.jpg" alt="" width={480} height={360} unoptimized
+					className="teaching-tutorial-poster-image" onError={() => setFailed(true)} />
+			)}
+		</span>
+	);
+}
 
 const institutionLinks: Record<string, { href: string; iconSrc: string }> = {
 	"Georgia Institute of Technology": {
@@ -62,9 +75,7 @@ export default function TeachingSection() {
 											<a href={experience.tutorial.href} target="_blank" rel="noopener noreferrer"
 												className="portfolio-link teaching-tutorial-preview"
 												aria-label={`Watch tutorial: ${experience.tutorial.title} (${experience.tutorial.duration})`}>
-												<span className="teaching-tutorial-poster">
-													<Image src="/images/teaching/gaussian-quadratic-form.jpg" alt="" width={480} height={360} unoptimized className="teaching-tutorial-poster-image" />
-												</span>
+												<TutorialPoster />
 												<span className="teaching-tutorial-caption">
 													<SiYoutube className="portfolio-resource-mark" data-brand="youtube" aria-hidden="true" />
 													<span className="teaching-tutorial-label">

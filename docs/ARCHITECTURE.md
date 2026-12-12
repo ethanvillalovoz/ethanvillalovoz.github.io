@@ -6,12 +6,13 @@ A single-page Next.js App Router portfolio, served on Vercel. The homepage order
 
 - `src/app/layout.tsx` loads Inter through `next/font/google`, installs the theme provider, and defines global metadata and structured data.
 - `src/app/page.tsx` is the server entry for the homepage and its metadata.
-- `src/components/HomePageClient.tsx` renders the homepage. Its local arrays hold experience entries, technology destinations, and visible profile links; the intro is also defined here.
+- `src/app/not-found.tsx` renders the 404 page with the shared theme control, typography and a link home.
+- `src/components/HomePageClient.tsx` renders the homepage and defines the introduction, experience entries, technology labels and visible profile links.
 - `src/data/research.ts` holds publication and teaching records. `src/data/publication-schema.ts` derives publication JSON-LD.
 - `src/data/site.ts` holds canonical identity, social-profile metadata, and sharing-image constants. Visible profile links in `HomePageClient.tsx` must be kept in sync when relevant.
 - `TeachingSection.tsx` renders grouped teaching entries and the tutorial thumbnail. `ResearchMedia.tsx`, `PublicationAuthors.tsx`, and `PublicationResources.tsx` render publication rows.
 
-The homepage has `top`, `experience`, `publications`, and `teaching` anchors. Legacy paths redirect through `next.config.ts`; there are no active Work, Research, or tutorial-detail pages in this application.
+The homepage has `top`, `experience`, `publications`, `social-triangles` and `teaching` anchors. The Oregon State entry links to the IROS paper at `#social-triangles`. Legacy paths redirect through `next.config.ts`.
 
 ## Styling and interaction
 
@@ -22,7 +23,7 @@ The homepage has `top`, `experience`, `publications`, and `teaching` anchors. Le
 - Publication rows with 180px figures and a 24px gap; below 692px figures stack above text.
 - Shared link underlines, visible focus, neutral light/dark variables, and reduced-motion rules.
 
-`TextLink`, `OrganizationLink`, and `AnimatedLabel` use shared link styles. `CopyEmail` manages clipboard feedback; `Hint` supplies accessible hints. `ThemeToggle` coordinates the theme and interruptible circular reveal. `Portrait` supplies the existing fine-pointer response. No page-entry animation or interactive publication figures are mounted.
+`TextLink`, `OrganizationLink` and `AnimatedLabel` use shared link styles. `CopyEmail` manages clipboard feedback. `Hint` supplies accessible hints. `ThemeToggle` coordinates the theme and interruptible circular reveal. The portrait and publication figures are static.
 
 Some retained components and assets come from earlier experiments and are not rendered by the homepage. Their presence is not evidence of an active feature. See [Design](DESIGN.md) for the current contract and the explicitly historical preview notes for context.
 

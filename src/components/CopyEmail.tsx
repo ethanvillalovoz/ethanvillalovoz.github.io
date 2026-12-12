@@ -37,9 +37,15 @@ export default function CopyEmail({ punctuation = true }: { punctuation?: boolea
   const copy = async (event: MouseEvent<HTMLButtonElement>) => {
     const current = ++sequence.current;
     const instant = event.detail === 0;
+    const address = event.currentTarget.querySelector(".portfolio-link-text");
     let result = "Copied";
     try { await navigator.clipboard.writeText(email); }
-    catch { result = "Couldn’t copy. Select the address to copy it."; }
+    catch {
+      if (current !== sequence.current) return;
+      // A browser that blocks clipboard access can still offer native Copy.
+      if (address?.isConnected) window.getSelection()?.selectAllChildren(address);
+      result = "Couldn’t copy automatically. Copy the address manually.";
+    }
     if (current !== sequence.current) return;
     setFeedback({ result, sequence: current, instant });
     setVisible(true);
@@ -59,8 +65,8 @@ export default function CopyEmail({ punctuation = true }: { punctuation?: boolea
         </span>
       </button>
     </Hint>{punctuation && "."}
-    <span className="portfolio-copy-status" data-state={visible && !copied ? "failed" : "idle"} data-instant={feedback.instant} aria-hidden="true">
-      {feedback.result !== "Copied" ? feedback.result : ""}
+    <span className="portfolio-copy-status" data-state={visible && !copied ? "failed" : "idle"} aria-hidden="true">
+      {visible && !copied ? feedback.result : ""}
     </span>
     <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{visible ? feedback.result : ""}</span>
   </span>;
