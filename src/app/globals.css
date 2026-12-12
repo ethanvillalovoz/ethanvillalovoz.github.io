@@ -459,6 +459,8 @@ button {
   padding: 0;
   grid-column: 2;
   grid-row: 1;
+  /* Let WebKit resize the date when Inter replaces the fallback font. */
+  justify-self: end;
   text-align: right;
 }
 
@@ -476,6 +478,7 @@ button {
   .portfolio-row-date {
     grid-column: 1 / -1;
     grid-row: 2;
+    justify-self: stretch;
     padding-left: 20px;
     text-align: left;
   }
