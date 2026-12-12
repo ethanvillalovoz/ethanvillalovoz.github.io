@@ -343,6 +343,13 @@ button {
   text-wrap: pretty;
 }
 
+/* Offset the medium weight's extra width and preserve WebKit's line breaks. */
+.portfolio-experience-description .portfolio-link-text {
+  letter-spacing: -0.006em;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+}
+
 .portfolio-experience-technologies {
   margin-top: 6px;
   font-size: 0.8125rem;
@@ -516,6 +523,18 @@ button {
 .portfolio-work-title .portfolio-link {
   font-family: inherit;
   font-weight: 500;
+}
+
+/* Only pointer navigation focuses the article. Keyboard focus goes to its title. */
+#social-triangles:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-work-title .portfolio-link[data-arrival] .portfolio-link-text {
+    background-size: 100% 1.5px;
+    transition-duration: 160ms;
+  }
 }
 
 .portfolio-work-authors,
@@ -957,6 +976,7 @@ html[data-theme-reveal="true"]::view-transition-new(root) {
 }
 
 #publications,
+#social-triangles,
 #experience,
 #teaching {
   scroll-margin-top: 32px;

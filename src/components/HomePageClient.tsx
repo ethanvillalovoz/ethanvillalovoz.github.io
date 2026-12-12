@@ -1,5 +1,6 @@
 "use client";
 
+import type { MouseEvent, ReactNode } from "react";
 import { FiMapPin } from "react-icons/fi";
 import { FaFileLines, FaLinkedin } from "react-icons/fa6";
 import { SiGithub, SiGooglescholar, SiX } from "react-icons/si";
@@ -37,9 +38,40 @@ type Experience = {
 	iconSrc: string;
 	role: string;
 	date: string;
-	description: string;
+	description: ReactNode;
 	technologies: Technology[];
 };
+
+const irosId = "social-triangles";
+
+function followPaperReference(event: MouseEvent<HTMLAnchorElement>) {
+	if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+	const paper = document.getElementById(irosId);
+	const title = paper?.querySelector<HTMLAnchorElement>(".portfolio-work-title a");
+	if (!paper || !title) return;
+
+	event.preventDefault();
+	const { hash } = event.currentTarget;
+	if (location.hash !== hash) history.pushState(null, "", hash);
+	const keyboard = event.detail === 0;
+	const instant = keyboard || matchMedia("(prefers-reduced-motion: reduce)").matches;
+	// Give keyboard users the actionable title, without leaving a focus ring after a tap.
+	(keyboard ? title : paper).focus({ preventScroll: true });
+	paper.scrollIntoView({ behavior: instant ? "instant" : "smooth" });
+	if (instant) return;
+
+	// Briefly borrow the title's hover underline once the scroll settles.
+	const highlight = () => {
+		if (document.activeElement !== paper) return;
+		title.dataset.arrival = "true";
+		window.setTimeout(() => delete title.dataset.arrival, 750);
+	};
+	if ("onscrollend" in document) {
+		document.addEventListener("scrollend", highlight, { once: true, signal: AbortSignal.timeout(1500) });
+	} else {
+		highlight();
+	}
+}
 
 const experiences: Experience[] = [
 	{
@@ -83,7 +115,15 @@ const experiences: Experience[] = [
 		iconSrc: "/images/organizations/oregon-state-crest.svg",
 		role: "NSF REU Fellow",
 		date: "Jun 2022 – Aug 2022",
-		description: "Built tools for configuring multi-robot formations and coauthored an IROS 2023 paper on human responses to robot motion.",
+		description: (
+			<>
+				Built tools for configuring multi-robot formations and coauthored an{" "}
+				<a href={`#${irosId}`} className="portfolio-link" onClick={followPaperReference}>
+					<span className="portfolio-link-text">IROS 2023 paper</span>
+				</a>{" "}
+				on human responses to robot motion.
+			</>
+		),
 		technologies: ["python", "tkinter"],
 	},
 ];
@@ -176,8 +216,9 @@ function PublicationRow({
 			.replace("Language Models", "Language\u00a0Models")
 		: publication.title;
 
+	const id = publication.shortTitle === "Social Triangles" ? irosId : undefined;
 	return (
-		<article className="portfolio-work-item">
+		<article className="portfolio-work-item" id={id} tabIndex={id ? -1 : undefined}>
 			<ResearchMedia publication={publication} index={index} />
 			<div className="portfolio-work-copy">
 				<h3 className="portfolio-work-title">
