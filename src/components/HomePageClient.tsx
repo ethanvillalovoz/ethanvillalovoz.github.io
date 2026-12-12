@@ -2,8 +2,9 @@
 
 import type { MouseEvent, ReactNode } from "react";
 import { FiMapPin } from "react-icons/fi";
-import { FaFileLines, FaLinkedin } from "react-icons/fa6";
+import { FaLinkedin } from "react-icons/fa6";
 import { SiGithub, SiGooglescholar, SiX } from "react-icons/si";
+import { CvIcon, ResumeIcon } from "@/components/DocumentIcons";
 import OrganizationLink from "@/components/OrganizationLink";
 import PublicationResources from "@/components/PublicationResources";
 import PublicationAuthors from "@/components/PublicationAuthors";
@@ -129,7 +130,7 @@ const experiences: Experience[] = [
 ];
 
 const profileLinks = [
-	{ label: "CV", icon: FaFileLines, href: "/data/EthanVillalovoz-CV.pdf" },
+	{ label: "CV", icon: CvIcon, href: "/data/EthanVillalovoz-CV.pdf" },
 	{ label: "GitHub", icon: SiGithub, href: "https://github.com/ethanvillalovoz" },
 	{
 		label: "Scholar",
@@ -286,7 +287,7 @@ export default function HomePageClient() {
 								<CopyEmail punctuation={false} />
 								<span className="portfolio-contact-resume">
 									<span aria-hidden="true">·</span>{" "}
-									<ProfileLink label="Resume" icon={FaFileLines} href="/data/EthanVillalovoz-Resume.pdf" />
+									<ProfileLink label="Resume" icon={ResumeIcon} href="/data/EthanVillalovoz-Resume.pdf" />
 								</span>
 							</span>
 						</p>
