@@ -48,7 +48,7 @@ const experiences: Experience[] = [
 		iconSrc: "/images/organizations/microsoft.ico",
 		role: "Software Engineer Intern",
 		date: "May 2026 – Jul 2026",
-		description: "Built and evaluated an AI agent prototype for investigating financial close blockers.",
+		description: "Built an AI agent prototype to investigate financial close blockers, increasing throughput approximately 22× in load tests.",
 		technologies: ["csharp", "dotnet", "azure", "graphql", "python"],
 	},
 	// Temporarily hidden from Experience; uncomment this entry to restore it.
@@ -65,7 +65,7 @@ const experiences: Experience[] = [
 		iconSrc: "/images/organizations/cmu-ri.svg",
 		role: "Summer Scholar",
 		date: "Jun 2024 – Aug 2024",
-		description: "Implemented Bayesian reward learning to infer object placement preferences from corrections and clarification questions in simulation.",
+		description: "Implemented Bayesian reward learning to infer dishwasher-loading preferences from human corrections and clarification questions in simulation.",
 		technologies: ["python", "numpy", "matplotlib"],
 	},
 	{
@@ -74,7 +74,7 @@ const experiences: Experience[] = [
 		iconSrc: "/images/organizations/google.png",
 		role: "STEP Intern",
 		date: "May 2023 – Aug 2023",
-		description: "Automated internal database queue reporting with five C++/SQL jobs and HTML dashboards.",
+		description: "Automated database queue reporting, expanding dataset coverage from 1% to 100%. Collection took 66% less time than expected.",
 		technologies: ["cpp", "sql", "html"],
 	},
 	{
@@ -83,7 +83,7 @@ const experiences: Experience[] = [
 		iconSrc: "/images/organizations/oregon-state-crest.svg",
 		role: "NSF REU Fellow",
 		date: "Jun 2022 – Aug 2022",
-		description: "Built Python tools and a Tkinter interface for configuring robot formations in human–robot interaction studies.",
+		description: "Built tools for configuring multi-robot formations and coauthored an IROS 2023 paper on human responses to robot motion.",
 		technologies: ["python", "tkinter"],
 	},
 ];
