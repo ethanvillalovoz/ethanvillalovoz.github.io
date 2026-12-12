@@ -170,12 +170,18 @@ function PublicationRow({
 	publication: ResearchPublication;
 	index: number;
 }) {
+	const title = publication.shortTitle === "BODE-GEN"
+		? publication.title
+			.replace("Prompt Optimization", "Prompt\u00a0Optimization")
+			.replace("Language Models", "Language\u00a0Models")
+		: publication.title;
+
 	return (
 		<article className="portfolio-work-item">
 			<ResearchMedia publication={publication} index={index} />
 			<div className="portfolio-work-copy">
 				<h3 className="portfolio-work-title">
-					<TextLink href={publication.href}>{publication.title}</TextLink>
+					<TextLink href={publication.href}>{title}</TextLink>
 				</h3>
 				<PublicationAuthors
 					authors={publication.authors}
@@ -203,7 +209,7 @@ export default function HomePageClient() {
 					<div className="portfolio-identity">
 						<div className="portfolio-identity-copy">
 							<h1 className="portfolio-h1"><span id="intro-heading" className="portfolio-top-target" tabIndex={-1}>Ethan Villalovoz</span></h1>
-							<p className="portfolio-focus">Software engineering&nbsp;· Machine learning&nbsp;· Robotics</p>
+							<p className="portfolio-focus">Software engineering&nbsp;· Machine&nbsp;learning&nbsp;· Robotics</p>
 							<p className="portfolio-location">
 								<FiMapPin aria-hidden="true" />
 								<span>Sacramento, California</span>
@@ -235,10 +241,12 @@ export default function HomePageClient() {
 
 						<p className="portfolio-p portfolio-contact-copy">
 							You can reach me at{" "}
-							<CopyEmail punctuation={false} />
-							<span className="portfolio-contact-resume">
-								<span aria-hidden="true">·</span>{" "}
-								<ProfileLink label="Resume" icon={FaFileLines} href="/data/EthanVillalovoz-Resume.pdf" />
+							<span className="portfolio-contact-actions">
+								<CopyEmail punctuation={false} />
+								<span className="portfolio-contact-resume">
+									<span aria-hidden="true">·</span>{" "}
+									<ProfileLink label="Resume" icon={FaFileLines} href="/data/EthanVillalovoz-Resume.pdf" />
+								</span>
 							</span>
 						</p>
 					</div>

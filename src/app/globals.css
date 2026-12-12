@@ -243,6 +243,11 @@ button {
   flex-shrink: 0;
 }
 
+.portfolio-contact-actions {
+  display: inline-block;
+  max-width: 100%;
+}
+
 .portfolio-contact-resume {
   display: inline-block;
   margin-left: 8px;
@@ -583,10 +588,15 @@ button {
   .portfolio-work-item {
     grid-template-columns: 180px minmax(0, 1fr);
   }
+
+  .portfolio-work-item:first-child .portfolio-work-title {
+    text-wrap: balance;
+  }
 }
 
 .portfolio-copy-mark {
   display: inline-block;
+  position: relative;
   width: 12px;
   height: 12px;
   margin-left: 6px;
@@ -708,7 +718,6 @@ button {
   transition: opacity var(--motion-fast) var(--ease-out);
 }
 
-.portfolio-copy-status[data-state="copied"],
 .portfolio-copy-status[data-state="failed"] { opacity: 1; }
 .portfolio-copy-email:has(:focus-visible) .portfolio-copy-status { transition: none; }
 
@@ -1090,29 +1099,31 @@ html[data-theme-reveal="true"]::view-transition-new(root) {
 .portfolio-theme-corner .portfolio-hint[data-open="true"] { transform: none; }
 .portfolio-theme-corner .portfolio-hint::after { inset: -10px 0 100%; }
 .portfolio-copy-status { max-width: min(280px, 75vw); white-space: normal; transform: translateY(-2px); transition: opacity 140ms var(--ease-out), transform 140ms var(--ease-out); }
-.portfolio-copy-status[data-state="copied"] { transform: none; }
 .portfolio-copy-status[data-instant="true"] { transition: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .portfolio-hint, .portfolio-copy-status { transition: none !important; }
 }
 
-/* In-place email confirmation: preserve the address's exact layout footprint. */
-.portfolio-copy-button { position: relative; }
-/* Keep the feedback wrapper's footprint; paint the underline on its inline text. */
-.portfolio-copy-address { display: inline-block; padding-bottom: 3px; transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out), filter 160ms var(--ease-out); }
-.portfolio-copy-success { position: absolute; inset: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; opacity: 0; transform: translateY(5px); filter: blur(2px); pointer-events: none; transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out), filter 160ms var(--ease-out); }
-.portfolio-copy-button[data-copied="true"] .portfolio-copy-address { opacity: 0; transform: translateY(-5px); filter: blur(2px); }
-.portfolio-copy-button[data-copied="true"] .portfolio-copy-success { opacity: 1; transform: none; filter: blur(0); }
-.portfolio-copy-button[data-instant="true"] > span { transition: none; }
-@media (prefers-reduced-motion: reduce) {
-  .portfolio-copy-button > span { transition: none; }
-  .portfolio-copy-button[data-copied="true"] .portfolio-copy-address { transform: none; filter: none; }
-}
-
 .portfolio-copy-email, .portfolio-copy-email .portfolio-hint-anchor { max-width: 100%; }
-.portfolio-copy-button { max-width: 100%; }
-.portfolio-copy-address { overflow-wrap: anywhere; }
+.portfolio-copy-button { position: relative; max-width: 100%; }
+.portfolio-copy-address { display: inline-block; padding-bottom: 3px; overflow-wrap: anywhere; }
+
+/* Both icons share one slot so copying never moves the address or nearby links. */
+.portfolio-copy-mark svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.portfolio-copy-success { opacity: 0; color: rgb(var(--heading)); }
+.portfolio-copy-button[data-copied="true"] .portfolio-copy-idle { opacity: 0; }
+.portfolio-copy-button[data-copied="true"] .portfolio-copy-success { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-copy-button[data-instant="false"] .portfolio-copy-mark svg {
+    transition: opacity var(--motion-fast) var(--ease-out);
+  }
+}
 
 
 /* Let enlarged text reflow without widening the reading column. */
@@ -1224,7 +1235,7 @@ html[data-theme-reveal="true"]::view-transition-new(root) {
   .portfolio-theme-corner, .portfolio-footer a, .portfolio-hint,
   .link-outbound-arrow, .portfolio-copy-success,
   .portfolio-copy-status, .sr-only, nextjs-portal { display: none !important; }
-  .portfolio-copy-address { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .portfolio-copy-idle { opacity: 1 !important; }
   .portfolio-portrait, .portfolio-profile-image, .portfolio-work-media { transform: none !important; opacity: 1 !important; clip-path: none !important; }
   .portfolio-intro { margin-bottom: 24pt; break-inside: avoid; }
   .portfolio-intro-copy { margin-top: 14pt; }

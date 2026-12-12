@@ -50,8 +50,13 @@ export default function CopyEmail({ punctuation = true }: { punctuation?: boolea
     <Hint label="Copy email address" disabled={visible}>
       <button type="button" className="portfolio-link portfolio-copy-button" onClick={copy}
         data-copied={copied} data-instant={feedback.instant} aria-label={`Copy ${email} to clipboard`}>
-        <span className="portfolio-copy-address" aria-hidden="true"><span className="portfolio-link-text">{email}</span><FiCopy className="portfolio-copy-mark" /></span>
-        <span className="portfolio-copy-success" aria-hidden="true"><FiCheck /> Email copied</span>
+        <span className="portfolio-copy-address" aria-hidden="true">
+          <span className="portfolio-link-text">{email}</span>
+          <span className="portfolio-copy-mark">
+            <FiCopy className="portfolio-copy-idle" />
+            <FiCheck className="portfolio-copy-success" />
+          </span>
+        </span>
       </button>
     </Hint>{punctuation && "."}
     <span className="portfolio-copy-status" data-state={visible && !copied ? "failed" : "idle"} data-instant={feedback.instant} aria-hidden="true">
