@@ -4,6 +4,7 @@ import Disclosure from "../Disclosure";
 import CopyCitation from "../CopyCitation";
 import MethodWalkthrough from "./MethodWalkthrough";
 import UnitsDigitExample from "./UnitsDigitExample";
+import "./publication-details.css";
 
 export default function PublicationDetails({ publication }: { publication: ResearchPublication }) {
   const detail = researchDetails[publication.shortTitle];

@@ -4,7 +4,7 @@
 
 Use [docs/DESIGN.md](DESIGN.md) as the current design contract. The site is a single reading column with Inter, neutral themes, compact publication rows, and a tutorial preview. Historical preview notes are not acceptance criteria.
 
-## Latest visual audit — October 21, 2026
+## Visual audit — October 21, 2026
 
 Audited localhost after removing the greenhouse and robot experiment, against base revision `affe10f77c20837069b97038c71cd590510f3f52`. No further site-code changes were needed. This audit is local; it does not establish deployment parity.
 
@@ -40,5 +40,13 @@ Limits: responsive browser viewports were used, not a physical phone or a fresh 
 6. Verify publication figures remain static/nonclickable; tutorial and resource links retain their destinations.
 7. Check affected legacy redirects, metadata, browser errors, and the 404 page.
 8. Record what was tested and any tool/device limitations. Before claiming deployment parity, verify the deployed revision and live assets.
+
+### Regression checks
+
+- At 375px and 376px with a coarse pointer, check the email and Resume hit areas on both sides of the line break. Each should be at least 44px tall, with no overlap.
+- Compare the CV and Resume press effects with a pointer, keyboard and reduced motion. Hover over the theme and email controls while focus is elsewhere, then press Escape.
+- Follow the Oregon State link to the IROS paper, then use Back to top. Check focus, scroll position and the address bar, including any query parameters.
+- Check the footer at 480px, 502px, 503px and 504px. Back to top should never wrap alone. Measure the 10px gap between the YouTube icon and the tutorial title.
+- Open an unknown path with the site theme opposite the system theme. Check the 404 status, Inter typography, background, theme switch and return link.
 
 The in-app browser may scale requested viewports slightly; record its actual CSS width when documenting exact breakpoint coverage. A prior passing audit is evidence for that revision, not automatic approval of later changes.

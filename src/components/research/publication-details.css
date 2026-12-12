@@ -1,0 +1,63 @@
+.publication-details { margin-top: 8px; }
+.citation-action { margin-bottom: 12px; }
+.citation-copy, .disclosure-trigger { appearance: none; background: none; border: 0; color: rgb(var(--muted)); cursor: pointer; padding: 6px 0; min-height: 36px; font-size: .8125rem; line-height: 1.5; }
+.citation-copy { position: relative; }
+.citation-idle, .citation-done { display: inline-flex; align-items: center; gap: 6px; transition: opacity 140ms var(--ease-out), transform 140ms var(--ease-out); }
+.citation-done { position: absolute; inset: 0; justify-content: center; opacity: 0; transform: translateY(3px); }
+.citation-copy[data-copied="true"] .citation-idle { opacity: 0; transform: translateY(-3px); }
+.citation-copy[data-copied="true"] .citation-done { opacity: 1; transform: none; }
+.citation-copy[data-instant="true"] > span { transition: none; }
+.citation-fallback pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .75rem; }
+.disclosure-trigger { display: inline-flex; align-items: center; gap: 8px; color: rgb(var(--heading)); }
+.disclosure-trigger svg { width: 14px; height: 14px; transition: transform 180ms var(--ease-out); }
+.publication-disclosure[data-open="true"] > .disclosure-trigger svg { transform: rotate(180deg); }
+.disclosure-grid { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 220ms var(--ease-out), opacity 140ms var(--ease-out), visibility 220ms; }
+.publication-disclosure[data-open="true"] > .disclosure-grid { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
+.disclosure-clip { min-height: 0; overflow: hidden; }
+.disclosure-content { padding: 12px 0 20px; }
+.publication-disclosure[data-instant="true"] > .disclosure-grid, .publication-disclosure[data-instant="true"] > .disclosure-trigger svg { transition: none; }
+.publication-abstract { font-size: .9375rem; line-height: 1.7; margin: 0; }
+.citation-copy:focus-visible, .disclosure-trigger:focus-visible, .method-controls button:focus-visible, .note-inputs input:focus-visible, .research-source a:focus-visible { outline: 2px solid rgb(var(--heading)); outline-offset: 3px; border-radius: 3px; }
+.method-figure { position: relative; overflow: hidden; border-radius: 8px; background: white; }
+.method-figure img { display: block; width: 100%; height: auto; }
+.method-figure svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.method-highlight { fill: #2563eb; fill-opacity: .07; stroke: #2563eb; stroke-width: 2; opacity: 0; transition: opacity 160ms var(--ease-out); }
+.method-highlight[data-active="true"] { opacity: 1; }
+.method-controls { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 12px 0; }
+.method-controls > span { font-size: .75rem; color: rgb(var(--muted)); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.method-controls button { display: grid; place-items: center; width: 36px; height: 36px; color: rgb(var(--heading)); background: rgb(var(--foreground) / .05); border: 1px solid rgb(var(--divider)); border-radius: 6px; cursor: pointer; transition: transform 120ms var(--ease-out); }
+.method-controls button:disabled { opacity: .35; cursor: default; }
+.method-controls button:active:enabled { transform: scale(.97); }
+.method-explanations { display: grid; }
+.method-explanation { grid-area: 1/1; opacity: 0; visibility: hidden; transition: opacity 150ms var(--ease-out), visibility 150ms; }
+.method-explanation[data-active="true"] { opacity: 1; visibility: visible; }
+.method-explanation h4, .research-example h4 { margin: 0 0 8px; font-size: .9375rem; font-weight: 550; color: rgb(var(--heading)); }
+.method-explanation p, .research-example > p { margin: 0 0 16px; font-size: .875rem; line-height: 1.7; }
+.method-walkthrough[data-instant="true"] .method-explanation, .method-walkthrough[data-instant="true"] .method-highlight { transition: none; }
+.research-source, .research-example > .research-source { font-size: .75rem; line-height: 1.6; color: rgb(var(--muted)); margin: 12px 0 0; }
+.research-source a { color: inherit; text-underline-offset: 3px; }
+.research-example { margin-top: 32px; padding-top: 24px; border-top: 1px solid rgb(var(--divider)); }
+.note-example { padding: 20px; border: 1px solid rgb(var(--divider)); border-radius: 8px; background: rgb(var(--foreground) / .025); }
+.note-inputs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.note-inputs label { display: grid; gap: 6px; font-size: .8125rem; }
+.note-inputs input { min-width: 0; width: 100%; min-height: 44px; border: 1px solid rgb(var(--divider)); border-radius: 5px; padding: 8px 10px; color: rgb(var(--heading)); background: rgb(var(--background)); font-size: 1rem; font-variant-numeric: tabular-nums; }
+.note-inputs input[aria-invalid="true"] { border-color: rgb(var(--muted)); }
+.note-equation { display: flex; min-height: 100px; justify-content: center; align-items: center; gap: 16px; font-size: 2rem; line-height: 1.4; color: rgb(var(--heading)); font-variant-numeric: tabular-nums; }
+.note-operator { font-size: 1.25rem; color: rgb(var(--muted)); }
+.note-equation strong { font-weight: 500; }
+.note-input-error { font-size: .8125rem; }
+.note-small { font-size: .75rem; line-height: 1.6; color: rgb(var(--muted)); }
+.note-code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .75rem; line-height: 1.65; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid rgb(var(--divider)); }
+.note-code-keyword { color: rgb(var(--heading)); }
+@media (pointer: coarse) { .citation-copy, .disclosure-trigger { min-height: 44px; } .method-controls button { width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) {
+  .disclosure-grid, .disclosure-trigger svg, .citation-copy > span, .method-highlight, .method-explanation, .method-controls button { transition: none; }
+  .method-controls button:active:enabled { transform: none; }
+}
+
+/* Keep optional publication actions on one wrapping line. */
+.publication-details { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 20px; }
+.publication-details > .citation-action { margin: 0; min-width: 0; }
+.publication-details > .publication-disclosure { display: contents; }
+.publication-details .disclosure-grid { flex-basis: 100%; min-width: 0; order: 1; }
+.citation-fallback { max-width: min(644px, calc(100vw - 48px)); }
