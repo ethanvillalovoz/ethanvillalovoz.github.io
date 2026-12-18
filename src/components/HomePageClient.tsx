@@ -284,7 +284,7 @@ export default function HomePageClient() {
 							>
 								Georgia Tech
 							</OrganizationLink>
-							, specializing in Computational Perception &amp; Robotics. I&apos;m interested in how robots can understand people and the physical world.
+							, specializing in Computational Perception &amp; Robotics. I’m interested in the foundations of how agents learn from experience, adapt, and collaborate efficiently with humans.
 						</p>
 
 						<p className="portfolio-p portfolio-contact-copy">
