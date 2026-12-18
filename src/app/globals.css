@@ -562,7 +562,9 @@ button {
   font-weight: 500;
 }
 
-.portfolio-work-authors strong .portfolio-link-text {
+.portfolio-work-authors strong .portfolio-link-text,
+.portfolio-experience-description .portfolio-link-text,
+.teaching-course .portfolio-link-text {
   background-size: 100% 1.5px;
 }
 
