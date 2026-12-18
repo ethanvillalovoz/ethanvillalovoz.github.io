@@ -17,22 +17,6 @@ import CopyEmail from "@/components/CopyEmail";
 import ResearchMedia from "@/components/research/ResearchMedia";
 import { researchPublications, type ResearchPublication } from "@/data/research";
 
-const technologies = {
-	csharp: { label: "C#" },
-	dotnet: { label: ".NET" },
-	azure: { label: "Azure" },
-	graphql: { label: "GraphQL" },
-	python: { label: "Python" },
-	numpy: { label: "NumPy" },
-	matplotlib: { label: "Matplotlib" },
-	cpp: { label: "C++" },
-	sql: { label: "SQL" },
-	html: { label: "HTML" },
-	tkinter: { label: "Tkinter" },
-};
-
-type Technology = keyof typeof technologies;
-
 type Experience = {
 	title: string;
 	href: string;
@@ -40,7 +24,6 @@ type Experience = {
 	role: string;
 	date: string;
 	description: ReactNode;
-	technologies: Technology[];
 };
 
 const irosId = "social-triangles";
@@ -82,8 +65,7 @@ const experiences: Experience[] = [
 		iconSrc: "/images/organizations/microsoft.ico",
 		role: "Software Engineer Intern",
 		date: "May 2026 – Jul 2026",
-		description: "Built an AI agent prototype to investigate financial close blockers, increasing throughput approximately 22× in load tests.",
-		technologies: ["csharp", "dotnet", "azure", "graphql", "python"],
+		description: "Built a prototype AI agent in C# to investigate financial close delays. Increased its throughput approximately 22× in load tests.",
 	},
 	// Temporarily hidden from Experience; uncomment this entry to restore it.
 	/* {
@@ -100,7 +82,6 @@ const experiences: Experience[] = [
 		role: "Summer Scholar",
 		date: "Jun 2024 – Aug 2024",
 		description: "Implemented Bayesian reward learning to infer dishwasher-loading preferences from human corrections and clarification questions in simulation.",
-		technologies: ["python", "numpy", "matplotlib"],
 	},
 	{
 		title: "Google",
@@ -108,8 +89,7 @@ const experiences: Experience[] = [
 		iconSrc: "/images/organizations/google.png",
 		role: "STEP Intern",
 		date: "May 2023 – Aug 2023",
-		description: "Automated database queue reporting, expanding dataset coverage from 1% to 100%. Collection took 66% less time than expected.",
-		technologies: ["cpp", "sql", "html"],
+		description: "Automated database queue reporting in C++ and SQL, expanding dataset coverage from 1% to 100%. Collection took 66% less time than expected.",
 	},
 	{
 		title: "Oregon State University",
@@ -119,14 +99,13 @@ const experiences: Experience[] = [
 		date: "Jun 2022 – Aug 2022",
 		description: (
 			<>
-				Built tools for configuring multi-robot formations and coauthored an{" "}
+				Built a Python tool to configure robot formations and coauthored an{" "}
 				<a href={`#${irosId}`} className="portfolio-link" onClick={followPaperReference}>
 					<span className="portfolio-link-text">IROS 2023 paper</span>
 				</a>{" "}
-				on human responses to robot motion.
+				on how people perceive and navigate around them.
 			</>
 		),
-		technologies: ["python", "tkinter"],
 	},
 ];
 
@@ -166,7 +145,6 @@ function ExperienceRow({
 	role,
 	date,
 	description,
-	technologies: technologyKeys,
 }: Experience) {
 	const stints = [{ role, date }];
 	return (
@@ -186,20 +164,6 @@ function ExperienceRow({
 			</div>
 			<div className="portfolio-experience-details">
 				<p className="portfolio-experience-description">{description}</p>
-				<div className="portfolio-experience-technologies">
-					<ul aria-label={`${title} technologies`}>
-						{technologyKeys.map((key) => {
-							const { label } = technologies[key];
-							return (
-								<li key={key}>
-									<span className="portfolio-technology-label">
-										<span className="portfolio-technology-text">{label}</span>
-									</span>
-								</li>
-							);
-						})}
-					</ul>
-				</div>
 			</div>
 		</article>
 	);
