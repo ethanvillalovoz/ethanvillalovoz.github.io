@@ -35,7 +35,7 @@ Limits: responsive browser viewports were used, not a physical phone or a fresh 
 1. Run `npm run check` and `git diff --check`.
 2. Inspect all homepage sections at desktop, tablet, and 390px/320px phone widths in both themes.
 3. Compare fonts, heading hierarchy, section/row gaps, and underlines at actual rendered sizes; do not rely on shared CSS alone.
-4. Check long titles and course names, dates, technologies, image loading, and horizontal overflow.
+4. Check long titles and course names, dates, experience descriptions, image loading, and horizontal overflow.
 5. Exercise keyboard focus, theme changes in both directions, rapid toggles, email feedback, and Back to top. Where available, test reduced motion and touch on a real device.
 6. Verify publication figures remain static/nonclickable; tutorial and resource links retain their destinations.
 7. Check affected legacy redirects, metadata, browser errors, and the 404 page.
@@ -45,7 +45,10 @@ Limits: responsive browser viewports were used, not a physical phone or a fresh 
 
 - At 375px and 376px with a coarse pointer, check the email and Resume hit areas on both sides of the line break. Each should be at least 44px tall, with no overlap.
 - Compare the CV and Resume press effects with a pointer, keyboard and reduced motion. Hover over the theme and email controls while focus is elsewhere, then press Escape.
-- Follow the Oregon State link to the IROS paper, then use Back to top. Check focus, scroll position and the address bar, including any query parameters.
+- Tab to the Oregon State IROS link and press Enter. Check that the publication title receives focus. Use browser Back and verify that the link regains focus in view and the next Tab continues from Oregon State. Forward should restore focus to the title.
+- Click the IROS link, then use Back during the smooth scroll. Check that the same link is visible and focused.
+- Open `#social-triangles` directly and test the footer's Back to top link separately. Check focus, scroll position and the address bar, including any query parameters.
+- Check that the theme icon and tooltip agree on the homepage and 404 page. Light mode shows a moon and dark mode shows a sun.
 - Check the footer at 480px, 502px, 503px and 504px. Back to top should never wrap alone. Measure the 10px gap between the YouTube icon and the tutorial title.
 - Open an unknown path with the site theme opposite the system theme. Check the 404 status, Inter typography, background, theme switch and return link.
 

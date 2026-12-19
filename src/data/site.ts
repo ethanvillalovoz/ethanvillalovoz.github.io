@@ -2,7 +2,7 @@ export const site = {
 	name: "Ethan Villalovoz",
 	url: "https://ethanvillalovoz.com",
 	description:
-		"Ethan Villalovoz is a CS master's student at Georgia Tech interested in robots that understand people and the physical world, make decisions under uncertainty, and adapt through interaction.",
+		"Ethan Villalovoz is a CS master’s student at Georgia Tech interested in how agents learn efficiently from experience, adapt, and collaborate with humans.",
 	image: "/images/EthanVillalovozPic-optimized.jpg",
 	personId: "https://ethanvillalovoz.com/#ethan-villalovoz",
 	socialProfiles: [

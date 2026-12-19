@@ -7,7 +7,7 @@ A single-page Next.js App Router portfolio, served on Vercel. The homepage order
 - `src/app/layout.tsx` loads Inter through `next/font/google`, installs the theme provider, and defines global metadata and structured data.
 - `src/app/page.tsx` is the server entry for the homepage and its metadata.
 - `src/app/not-found.tsx` renders the 404 page with the shared theme control, typography and a link home.
-- `src/components/HomePageClient.tsx` renders the homepage and defines the introduction, experience entries, technology labels and visible profile links.
+- `src/components/HomePageClient.tsx` renders the homepage and defines the introduction, experience entries and visible profile links.
 - `src/data/research.ts` holds publication and teaching records. `src/data/publication-schema.ts` derives publication JSON-LD.
 - `src/data/site.ts` holds canonical identity, social-profile metadata, and sharing-image constants. Visible profile links in `HomePageClient.tsx` must be kept in sync when relevant.
 - `TeachingSection.tsx` renders grouped teaching entries and the tutorial thumbnail. `ResearchMedia.tsx`, `PublicationAuthors.tsx`, and `PublicationResources.tsx` render publication rows.

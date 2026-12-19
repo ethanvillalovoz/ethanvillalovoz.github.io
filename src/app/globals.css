@@ -809,9 +809,9 @@ html[data-theme-reveal="true"]::view-transition-new(root) {
 
 /* Both icons stay mounted so their appearance can transition without a jump. */
 .portfolio-theme-toggle svg { transition: opacity 180ms var(--ease-out), transform 220ms var(--ease-out); }
-.portfolio-theme-toggle .portfolio-theme-icon-night { opacity: 0; transform: rotate(-70deg) scale(.7); }
-.dark .portfolio-theme-toggle .portfolio-theme-icon-day { opacity: 0; transform: rotate(70deg) scale(.7); }
-.dark .portfolio-theme-toggle .portfolio-theme-icon-night { opacity: 1; transform: none; }
+.portfolio-theme-toggle .portfolio-theme-icon-day { opacity: 0; transform: rotate(-70deg) scale(.7); }
+.dark .portfolio-theme-toggle .portfolio-theme-icon-night { opacity: 0; transform: rotate(70deg) scale(.7); }
+.dark .portfolio-theme-toggle .portfolio-theme-icon-day { opacity: 1; transform: none; }
 .portfolio-theme-toggle[data-instant="true"] svg { transition: none; }
 
 .teaching-list {
