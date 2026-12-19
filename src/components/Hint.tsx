@@ -7,12 +7,15 @@ let warmUntil = 0;
 /** Delayed pointer hints; immediate keyboard hints and handoff between controls. */
 export default function Hint({ label, children, disabled = false }: {
   label: string;
-  children: ReactElement<{ "aria-describedby"?: string }>;
+  children: ReactElement<{ "aria-label"?: string; "aria-describedby"?: string }>;
   disabled?: boolean;
 }) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const [instant, setInstant] = useState(false);
+  const visible = open && !disabled;
+  // VoiceOver repeats the button name if the tooltip also supplies it as a description.
+  const describe = visible && label !== children.props["aria-label"];
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const clear = useCallback(() => {
     if (timer.current !== null) clearTimeout(timer.current);
@@ -60,8 +63,8 @@ export default function Hint({ label, children, disabled = false }: {
       onBlurCapture={close}
       onClickCapture={close}
     >
-      {cloneElement(children, { "aria-describedby": !disabled && open ? id : undefined })}
-      <span id={id} role="tooltip" className="portfolio-hint" data-open={open && !disabled} data-instant={instant} aria-hidden={!open || disabled}>{label}</span>
+      {describe ? cloneElement(children, { "aria-describedby": id }) : children}
+      <span id={id} role="tooltip" className="portfolio-hint" data-open={visible} data-instant={instant} aria-hidden={!describe}>{label}</span>
     </span>
   );
 }
