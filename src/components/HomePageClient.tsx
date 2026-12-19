@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, type MouseEvent, type ReactNode } from "react";
+import { Fragment, useEffect, type MouseEvent, type ReactNode } from "react";
 import { FiMapPin } from "react-icons/fi";
 import { FaLinkedin } from "react-icons/fa6";
 import { SiGithub, SiGooglescholar, SiX } from "react-icons/si";
@@ -28,16 +28,24 @@ type Experience = {
 
 const irosId = "social-triangles";
 
-function followPaperReference(event: MouseEvent<HTMLAnchorElement>) {
-	if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+function getPaperElements() {
 	const paper = document.getElementById(irosId);
 	const title = paper?.querySelector<HTMLAnchorElement>(".portfolio-work-title a");
+	return { paper, title };
+}
+
+function followPaperReference(event: MouseEvent<HTMLAnchorElement>) {
+	if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+	const keyboard = event.detail === 0;
+	const { paper, title } = getPaperElements();
 	if (!paper || !title) return;
 
 	event.preventDefault();
 	const { hash } = event.currentTarget;
-	if (location.hash !== hash) history.pushState(null, "", hash);
-	const keyboard = event.detail === 0;
+	if (location.hash !== hash) {
+		history.replaceState({ ...history.state, irosFocus: "reference" }, "");
+		history.pushState({ irosFocus: keyboard ? "title" : "paper" }, "", hash);
+	}
 	const instant = keyboard || matchMedia("(prefers-reduced-motion: reduce)").matches;
 	// Give keyboard users the actionable title, without leaving a focus ring after a tap.
 	(keyboard ? title : paper).focus({ preventScroll: true });
@@ -210,6 +218,28 @@ function PublicationRow({
 }
 
 export default function HomePageClient() {
+	useEffect(() => {
+		const restorePaperFocus = (event: PopStateEvent) => {
+			const focus = event.state?.irosFocus;
+			if (focus === "reference") {
+				const link = document.querySelector<HTMLAnchorElement>(`a[href="#${irosId}"]`);
+				if (!link) return;
+				link.focus({ preventScroll: true });
+				// Back during a smooth scroll can leave the link offscreen after native restoration.
+				requestAnimationFrame(() => {
+					if (document.activeElement !== link) return;
+					const { top, bottom } = link.getBoundingClientRect();
+					if (bottom <= 0 || top >= innerHeight) link.scrollIntoView({ block: "center", behavior: "instant" });
+				});
+			} else if (focus === "paper" || focus === "title") {
+				const { paper, title } = getPaperElements();
+				(focus === "title" ? title : paper)?.focus({ preventScroll: true });
+			}
+		};
+		window.addEventListener("popstate", restorePaperFocus);
+		return () => window.removeEventListener("popstate", restorePaperFocus);
+	}, []);
+
 	return (
 		<main className="portfolio-site" id="top">
 			<div className="portfolio-theme-corner">

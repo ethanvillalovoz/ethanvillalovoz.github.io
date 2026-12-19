@@ -66,10 +66,10 @@ No reference code, font files, or media were copied from Emil's site. Existing r
 
 - Inter is served locally by Next's font loader, with adjusted fallback metrics and `display: swap`.
 - Use 20px/28px at weight 500 for the name and 16px/24px at weight 550 for section headings. Linked publication titles use 17px/26px at weight 500.
-- The introduction uses 16px/26.4px. Experience and publication summaries use 14px/21px. Metadata uses 14px. Technology labels and the tutorial link use 13px.
+- The introduction uses 16px/26.4px. Experience and publication summaries use 14px/21px. Metadata uses 14px. The tutorial link uses 13px.
 - Portrait: 72px desktop, 64px mobile, 8px radius. Publication media: 180px desktop, full column below 692px, 16:10 reserved aspect ratio, contain fit, 10px radius and faint edge.
 - Leave 64px between publications at every width and 16px between each Paper row and its summary. Experience and teaching groups use 28px separation. Dates use tabular numerals.
-- Experience descriptions sit 6px below the role/date block; technology lists sit 6px below descriptions with 10px horizontal gaps and no comma separators.
+- Keep experience descriptions visible 6px below the role and date. Mention relevant tools in the description and omit separate technology rows.
 - Leave 16px between the introduction and the contact line. Profile links span the full column beneath the identity row. CV and Resume use distinct 15px icons with 5px before the label. The tutorial icon has 10px before the title.
 - Stack the footer below 31.5rem (504px at the default font size) so Back to top stays with the other footer items.
 - Retain the existing spacing accepted on October 21: profile links to intro are 56px desktop / 48px mobile; hero to Experience is 80px / 56px; gaps between main sections are 112px / 64px. These are separate layout rules, not a requirement that every gap be equal.
@@ -77,13 +77,14 @@ No reference code, font files, or media were copied from Emil's site. Existing r
 
 ## Interaction contract
 
-- Publication images remain noninteractive. Keep links on authors, titles and resources. Venues and technology names are plain text.
-- Underlines belong to links. Ethan's author credit retains its persistent underline.
+- Publication images remain noninteractive. Keep links on authors, titles and resources. Venues and tools mentioned in descriptions are plain text.
+- Keep persistent underlines on Ethan's author credit, the inline IROS 2023 paper link and the CS 8803 course title.
+- Browser Back returns focus to the Oregon State link after visiting the IROS paper. Forward restores focus to the paper. Keep the browser's scroll position unless Back interrupts the scroll and leaves the link offscreen.
 - Fine-pointer hover draws an underline in 160ms and releases in 100ms. Focus feedback is immediate and includes a visible outline. Wrapped links keep the underline with each text line.
 - Profile links, Resume and Paper have a minimum height of 32px for fine pointers and 44px for coarse pointers. When email and Resume stack, keep the two touch targets separate. The theme control measures 44px square.
 - CV, Resume, Paper and the tutorial scale to 97% on press over 140ms. Skip the scale for keyboard input and reduced motion. Escape dismisses an open hint even when focus is elsewhere.
 - Copying the email keeps the address visible and replaces the copy icon with a checkmark. Repeated copies reset the feedback timer.
-- Pointer theme changes use a 250ms circular reveal starting at the theme button. Rapid changes are interruptible. Keyboard activation, reduced motion, and unsupported browsers switch immediately.
+- The theme button shows the destination theme, with a moon in light mode and a sun in dark mode. Pointer theme changes use a 250ms circular reveal starting at the theme button. Rapid changes are interruptible. Keyboard activation, reduced motion, and unsupported browsers switch immediately.
 - Content and publication figures render without an entrance animation. Reduced motion removes nonessential movement. No delayed section reveals or animated static images.
 - Back to top restores focus to the page start and clears the section fragment while preserving query parameters. Keyboard and reduced-motion scrolling are immediate.
 

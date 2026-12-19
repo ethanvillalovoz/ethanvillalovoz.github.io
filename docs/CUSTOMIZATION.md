@@ -25,7 +25,7 @@ The homepage experience lives in `src/components/HomePageClient.tsx`. It contain
 - Short technical introduction
 - Location and contact method
 - Profile links
-- Selected prior experience, descriptions, and technology labels
+- Selected experience with short descriptions that mention relevant tools inline
 - Publications
 - Teaching history
 
